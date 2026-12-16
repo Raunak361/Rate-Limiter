@@ -136,5 +136,19 @@ public class Main {
         );
 
         System.out.println("After waiting: " + result1);
+
+        System.out.println("\nRATE LIMITER STATISTICS");
+
+        System.out.println(
+                "Total Allowed: " + limiter.getStats().getTotalAllowed()
+        );
+
+        System.out.println(
+                "Total Rejected: " + limiter.getStats().getTotalRejected()
+        );
+
+        System.out.println(
+                "Active Keys: " + limiter.getActiveKeys()
+        );
     }
 }

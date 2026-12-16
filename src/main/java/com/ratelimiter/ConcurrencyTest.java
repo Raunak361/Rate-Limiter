@@ -6,9 +6,9 @@ public class ConcurrencyTest {
 
     public static void main(String[] args) throws InterruptedException {
 
-        RateLimiter limiter = new RateLimiter();
+        com.ratelimiter.RateLimiter limiter = new RateLimiter();
 
-        RateLimitConfig config = new RateLimitConfig(
+        com.ratelimiter.RateLimitConfig config = new RateLimitConfig(
                 RateLimitConfig.Policy.SLIDING_WINDOW,
                 10,
                 5000,

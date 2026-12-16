@@ -9,9 +9,11 @@ public class ClientState {
 
     private final RateLimitConfig config;
     private final RateLimitAlgorithm algorithm;
+    private volatile long lastAccessTime;
 
     public ClientState(RateLimitConfig config) {
 
+        this.lastAccessTime = System.nanoTime();
         this.config = config;
 
         if (config.getPolicy() == RateLimitConfig.Policy.SLIDING_WINDOW) {
@@ -21,7 +23,12 @@ public class ClientState {
         }
     }
 
+    public long getLastAccessTime() {
+        return lastAccessTime;
+    }
+
     public RateLimitResult check() {
+        lastAccessTime = System.nanoTime();
         return algorithm.check();
     }
 

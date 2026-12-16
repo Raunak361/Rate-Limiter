@@ -3,6 +3,13 @@ out/
 !**/src/main/**/out/
 !**/src/test/**/out/
 
+### Maven ###
+target/
+
+### IntelliJ IDEA ###
+.idea/
+*.iml
+
 ### Eclipse ###
 .apt_generated
 .classpath
